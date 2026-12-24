@@ -1,4 +1,4 @@
-import { AlertTriangle, Info, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Info, ShieldAlert } from 'lucide-react';
 import { getStrengthLevel, type SecurityWarning } from '../lib/password-engine';
 
 interface StrengthMeterProps {
@@ -10,64 +10,69 @@ interface StrengthMeterProps {
 export function StrengthMeter({ entropyBits, poolSize, warnings }: StrengthMeterProps) {
   const strength = getStrengthLevel(entropyBits);
 
+  const segmentColors: Record<number, string> = {
+    0: 'bg-[var(--border-hairline)]',
+    1: 'bg-rose-500',
+    2: 'bg-amber-500',
+    3: 'bg-[var(--seg-prefix)]',
+    4: 'bg-[var(--seg-prefix)]',
+  };
+
+  const activeColor = segmentColors[strength.score] ?? 'bg-[var(--accent)]';
+
   return (
     <section
       aria-label="Indikator kekuatan password"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"
+      className="border-t border-[var(--border-hairline)] py-4"
     >
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-emerald-500" />
-          <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-            Kekuatan Bagian Random
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-1 items-center gap-3">
+          <div className="flex w-36 shrink-0 gap-1 sm:w-44" aria-hidden="true">
+            {[1, 2, 3, 4].map((slot) => (
+              <span
+                key={slot}
+                className={`h-1.5 flex-1 rounded-xs transition-colors duration-200 ${
+                  slot <= strength.score ? activeColor : 'bg-[var(--border-hairline)]'
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-sm font-medium text-[var(--text-primary)]">
+            {strength.label}
           </span>
         </div>
-        <span className={`text-sm font-semibold ${strength.textClass}`}>
-          {strength.label}
-        </span>
-      </div>
 
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-        <div
-          className={`h-full rounded-full transition-all duration-300 ${strength.barClass}`}
-          style={{ width: `${strength.percentage}%` }}
-        />
-      </div>
-
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>
-          Estimasi entropi:{' '}
-          <strong className="font-mono text-slate-800 dark:text-slate-200">
+        <p className="text-xs text-[var(--text-secondary)]">
+          Entropi random{' '}
+          <span className="font-mono tabular-nums text-[var(--text-primary)]">
             {entropyBits.toFixed(1)} bit
-          </strong>{' '}
-          (pool {poolSize} karakter)
-        </span>
-        <span>Prefix, separator &amp; suffix tidak dihitung</span>
+          </span>{' '}
+          dari {poolSize} karakter (prefix dan suffix tidak dihitung)
+        </p>
       </div>
 
       {warnings.length > 0 && (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-3 space-y-1.5">
           {warnings.map((warning, idx) => {
             const isDanger = warning.level === 'danger';
             const isWarning = warning.level === 'warning';
-
-            const boxClass = isDanger
-              ? 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200'
+            const colorClass = isDanger
+              ? 'text-rose-600 dark:text-rose-400'
               : isWarning
-                ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200'
-                : 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-200';
+                ? 'text-amber-700 dark:text-amber-400'
+                : 'text-[var(--seg-suffix)]';
 
             return (
               <li
                 key={`${warning.level}-${idx}`}
-                className={`flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${boxClass}`}
+                className={`flex items-start gap-2 text-xs leading-relaxed ${colorClass}`}
               >
                 {isDanger ? (
-                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                  <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 ) : isWarning ? (
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 ) : (
-                  <Info className="mt-0.5 h-4 w-4 shrink-0" />
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 )}
                 <span>{warning.message}</span>
               </li>

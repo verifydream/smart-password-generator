@@ -26,33 +26,30 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
   );
 
   return (
-    <section
-      aria-label="Pengaturan password"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"
-    >
-      <div className="mb-5 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">
-          Kustomisasi
+    <section aria-label="Pengaturan password" className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+          Pengaturan
         </h2>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus-visible:underline"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          Reset
+          Reset default
         </button>
       </div>
 
       {/* Prefix & Suffix */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <div>
           <label
             htmlFor="prefix-input"
-            className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]"
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Prefix (Awalan)
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--seg-prefix)]" />
+            Prefix (awalan)
           </label>
           <input
             id="prefix-input"
@@ -62,17 +59,17 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
             placeholder="mis. DB"
             autoComplete="off"
             spellCheck={false}
-            className="font-mono w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600"
+            className="font-mono w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="suffix-input"
-            className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]"
           >
-            <span className="h-2 w-2 rounded-full bg-sky-500" />
-            Suffix (Akhiran)
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--seg-suffix)]" />
+            Suffix (akhiran)
           </label>
           <input
             id="suffix-input"
@@ -82,17 +79,17 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
             placeholder="mis. RO"
             autoComplete="off"
             spellCheck={false}
-            className="font-mono w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600"
+            className="font-mono w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Separator */}
-      <div className="mt-4">
-        <span className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-          Separator (Pemisah Opsional)
+      <div>
+        <span className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
+          Separator opsional
         </span>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {SEPARATOR_PRESETS.map((preset) => {
             const active = options.separator === preset.value;
             return (
@@ -101,10 +98,10 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange({ separator: preset.value })}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   active
-                    ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500 dark:text-emerald-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800'
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {preset.label === 'Kosong' ? 'Kosong' : <span className="font-mono">{preset.label}</span>}
@@ -112,39 +109,35 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
             );
           })}
 
-          <div className="flex min-w-[7rem] flex-1 items-center gap-2">
-            <input
-              id="separator-custom-input"
-              type="text"
-              value={isPresetSeparator ? '' : options.separator}
-              onChange={(e) => onChange({ separator: e.target.value })}
-              placeholder="Custom (mis. xxx)"
-              aria-label="Separator custom"
-              autoComplete="off"
-              spellCheck={false}
-              className={`font-mono w-full rounded-xl border px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:text-slate-100 dark:placeholder:text-slate-600 ${
-                !isPresetSeparator
-                  ? 'border-emerald-500 bg-emerald-500/10 dark:bg-emerald-500/10'
-                  : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
-              }`}
-            />
-          </div>
+          <input
+            id="separator-custom-input"
+            type="text"
+            value={isPresetSeparator ? '' : options.separator}
+            onChange={(e) => onChange({ separator: e.target.value })}
+            placeholder="Custom, mis. xxx"
+            aria-label="Separator custom"
+            autoComplete="off"
+            spellCheck={false}
+            className={`font-mono min-w-[7.5rem] flex-1 rounded-md border bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none ${
+              !isPresetSeparator ? 'border-[var(--accent)]' : 'border-[var(--border-hairline)]'
+            }`}
+          />
         </div>
-        <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-          Separator hanya disisipkan di sisi yang prefix/suffix-nya terisi.
+        <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+          Disisipkan hanya pada sisi yang prefix atau suffix-nya terisi.
         </p>
       </div>
 
-      <hr className="my-5 border-slate-200 dark:border-slate-800" />
+      <div className="border-t border-[var(--border-hairline)]" />
 
       {/* Random Length */}
       <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <label
             htmlFor="random-length-range"
-            className="text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="text-xs font-medium text-[var(--text-secondary)]"
           >
-            Panjang Bagian Random
+            Panjang bagian random
           </label>
           <input
             type="number"
@@ -163,7 +156,7 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
                 });
               }
             }}
-            className="font-mono w-16 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-center text-sm font-semibold text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="font-mono w-14 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-center text-sm font-medium tabular-nums text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
           />
         </div>
         <input
@@ -173,153 +166,133 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
           max={MAX_RANDOM_LENGTH}
           value={options.randomLength}
           onChange={(e) => onChange({ randomLength: Number(e.target.value) })}
-          className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800"
+          className="precision-range"
         />
-        <div className="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-2 flex justify-between font-mono text-[11px] text-[var(--text-muted)]">
           <span>{MIN_RANDOM_LENGTH}</span>
-          <span>16 (disarankan)</span>
+          <span>34</span>
           <span>{MAX_RANDOM_LENGTH}</span>
         </div>
       </div>
 
-      <hr className="my-5 border-slate-200 dark:border-slate-800" />
+      <div className="border-t border-[var(--border-hairline)]" />
 
-      {/* Character Sets */}
-      <div className="space-y-2.5">
-        <span className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-          Jenis Karakter
+      {/* Character Sets — flat list with hairline rows, no nested boxes */}
+      <div>
+        <span className="mb-2 block text-xs font-medium text-[var(--text-secondary)]">
+          Karakter
         </span>
 
-        <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-800/60">
-          <div>
-            <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-              Huruf Besar
-            </div>
-            <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              A–Z
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={options.includeUppercase}
-            onChange={(e) => onChange({ includeUppercase: e.target.checked })}
-            className="h-4.5 w-4.5 rounded border-slate-300 text-emerald-600 accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-800/60">
-          <div>
-            <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-              Huruf Kecil
-            </div>
-            <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              a–z
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={options.includeLowercase}
-            onChange={(e) => onChange({ includeLowercase: e.target.checked })}
-            className="h-4.5 w-4.5 rounded border-slate-300 text-emerald-600 accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-800/60">
-          <div>
-            <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-              Angka
-            </div>
-            <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              0–9
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={options.includeNumbers}
-            onChange={(e) => onChange({ includeNumbers: e.target.checked })}
-            className="h-4.5 w-4.5 rounded border-slate-300 text-emerald-600 accent-emerald-500"
-          />
-        </label>
-
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
-          <label className="flex cursor-pointer items-center justify-between">
-            <div>
-              <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                Simbol <span className="text-xs font-normal text-slate-500">(Opsional)</span>
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                Default nonaktif agar aman untuk connection string DB
-              </div>
-            </div>
+        <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          <label className="flex cursor-pointer items-center justify-between py-2.5">
+            <span className="text-sm text-[var(--text-primary)]">
+              Huruf besar <span className="ml-1.5 font-mono text-xs text-[var(--text-muted)]">A–Z</span>
+            </span>
             <input
               type="checkbox"
-              checked={options.includeSymbols}
-              onChange={(e) => onChange({ includeSymbols: e.target.checked })}
-              className="h-4.5 w-4.5 rounded border-slate-300 text-emerald-600 accent-emerald-500"
+              checked={options.includeUppercase}
+              onChange={(e) => onChange({ includeUppercase: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
             />
           </label>
 
-          {options.includeSymbols && (
-            <div className="mt-2.5 border-t border-slate-200 pt-2.5 dark:border-slate-800">
-              <div className="mb-1 flex items-center justify-between">
-                <label
-                  htmlFor="custom-symbols-input"
-                  className="text-[11px] font-medium text-slate-600 dark:text-slate-400"
-                >
-                  Daftar simbol custom
-                </label>
-                <button
-                  type="button"
-                  onClick={() => onChange({ customSymbols: DEFAULT_SYMBOLS })}
-                  className="text-[11px] font-medium text-emerald-600 hover:underline dark:text-emerald-400"
-                >
-                  Pakai default
-                </button>
+          <label className="flex cursor-pointer items-center justify-between py-2.5">
+            <span className="text-sm text-[var(--text-primary)]">
+              Huruf kecil <span className="ml-1.5 font-mono text-xs text-[var(--text-muted)]">a–z</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={options.includeLowercase}
+              onChange={(e) => onChange({ includeLowercase: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
+            />
+          </label>
+
+          <label className="flex cursor-pointer items-center justify-between py-2.5">
+            <span className="text-sm text-[var(--text-primary)]">
+              Angka <span className="ml-1.5 font-mono text-xs text-[var(--text-muted)]">0–9</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={options.includeNumbers}
+              onChange={(e) => onChange({ includeNumbers: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
+            />
+          </label>
+
+          <div className="py-2.5">
+            <label className="flex cursor-pointer items-center justify-between">
+              <div>
+                <span className="text-sm text-[var(--text-primary)]">
+                  Simbol (Opsional)
+                </span>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  Default mati agar aman untuk server DB
+                </p>
               </div>
               <input
-                id="custom-symbols-input"
-                type="text"
-                value={options.customSymbols}
-                onChange={(e) => onChange({ customSymbols: e.target.value })}
-                placeholder={DEFAULT_SYMBOLS}
-                autoComplete="off"
-                spellCheck={false}
-                className="font-mono w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                type="checkbox"
+                checked={options.includeSymbols}
+                onChange={(e) => onChange({ includeSymbols: e.target.checked })}
+                className="h-4 w-4 accent-[var(--accent)]"
               />
-            </div>
-          )}
-        </div>
+            </label>
 
-        <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-800/60">
-          <div>
-            <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-              Hindari Karakter Ambigu
-            </div>
-            <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              Kecualikan O, 0, l, 1, I
-            </div>
+            {options.includeSymbols && (
+              <div className="mt-2.5">
+                <div className="mb-1 flex items-center justify-between">
+                  <label
+                    htmlFor="custom-symbols-input"
+                    className="text-[11px] font-medium text-[var(--text-secondary)]"
+                  >
+                    Daftar simbol custom
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => onChange({ customSymbols: DEFAULT_SYMBOLS })}
+                    className="text-[11px] font-medium text-[var(--accent)] hover:underline"
+                  >
+                    Pakai default
+                  </button>
+                </div>
+                <input
+                  id="custom-symbols-input"
+                  type="text"
+                  value={options.customSymbols}
+                  onChange={(e) => onChange({ customSymbols: e.target.value })}
+                  placeholder={DEFAULT_SYMBOLS}
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="font-mono w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+            )}
           </div>
-          <input
-            type="checkbox"
-            checked={options.excludeAmbiguous}
-            onChange={(e) => onChange({ excludeAmbiguous: e.target.checked })}
-            className="h-4.5 w-4.5 rounded border-slate-300 text-emerald-600 accent-emerald-500"
-          />
-        </label>
-      </div>
 
-      <hr className="my-5 border-slate-200 dark:border-slate-800" />
+          <label className="flex cursor-pointer items-center justify-between py-2.5">
+            <span className="text-sm text-[var(--text-primary)]">
+              Hindari ambigu <span className="ml-1.5 font-mono text-xs text-[var(--text-muted)]">O 0 l 1 I</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={options.excludeAmbiguous}
+              onChange={(e) => onChange({ excludeAmbiguous: e.target.checked })}
+              className="h-4 w-4 accent-[var(--accent)]"
+            />
+          </label>
+        </div>
+      </div>
 
       {/* Batch Count */}
       <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <label
             htmlFor="batch-count-range"
-            className="text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="text-xs font-medium text-[var(--text-secondary)]"
           >
-            Jumlah Generate (Batch)
+            Jumlah generate (batch)
           </label>
-          <span className="font-mono rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-sm font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+          <span className="font-mono text-sm font-medium tabular-nums text-[var(--text-primary)]">
             {options.count}
           </span>
         </div>
@@ -330,9 +303,9 @@ export function ControlsPanel({ options, onChange, onReset }: ControlsPanelProps
           max={MAX_BATCH_COUNT}
           value={options.count}
           onChange={(e) => onChange({ count: Number(e.target.value) })}
-          className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800"
+          className="precision-range"
         />
-        <div className="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-2 flex justify-between font-mono text-[11px] text-[var(--text-muted)]">
           <span>{MIN_BATCH_COUNT}</span>
           <span>5</span>
           <span>{MAX_BATCH_COUNT}</span>

@@ -19,10 +19,7 @@ export function PasswordPreview({
     if (!password) return;
     try {
       await navigator.clipboard.writeText(password.full);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for restricted clipboard contexts
       const textarea = document.createElement('textarea');
       textarea.value = password.full;
       textarea.style.position = 'fixed';
@@ -31,102 +28,86 @@ export function PasswordPreview({
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
     }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
     <section
       aria-label="Preview password utama"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"
+      className="py-10 sm:py-12"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300">
-          Hasil Password
-        </h2>
-        {password && (
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Prefix ({password.prefix.length})
-            </span>
-            {(password.prefixSeparator.length > 0 || password.suffixSeparator.length > 0) && (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-slate-400 dark:bg-slate-500" />
-                Separator
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-slate-900 dark:bg-white" />
-              Random ({password.randomPart.length})
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-sky-500" />
-              Suffix ({password.suffix.length})
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className="relative flex min-h-[5.5rem] items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 dark:border-slate-800 dark:bg-slate-950/80">
-        {password ? (
-          <code
-            data-testid="primary-password"
-            className="font-mono w-full break-all text-lg font-semibold leading-relaxed tracking-wider sm:text-xl"
-          >
-            {password.prefix && (
-              <span className="text-emerald-600 dark:text-emerald-400">
-                {password.prefix}
-              </span>
-            )}
-            {password.prefixSeparator && (
-              <span className="text-slate-400 dark:text-slate-500">
-                {password.prefixSeparator}
-              </span>
-            )}
-            <span className="text-slate-900 dark:text-slate-50">
-              {password.randomPart}
-            </span>
-            {password.suffixSeparator && (
-              <span className="text-slate-400 dark:text-slate-500">
-                {password.suffixSeparator}
-              </span>
-            )}
-            {password.suffix && (
-              <span className="text-sky-600 dark:text-sky-400">
-                {password.suffix}
-              </span>
-            )}
-          </code>
-        ) : (
-          <span className="text-sm text-rose-600 dark:text-rose-400">
-            Pilih minimal satu jenis karakter untuk membuat password.
-          </span>
-        )}
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0 flex-1">
           {password ? (
-            <>
-              Total panjang:{' '}
-              <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
-                {password.totalLength}
-              </span>{' '}
-              karakter
-            </>
+            <code
+              data-testid="primary-password"
+              className="font-mono block break-all text-2xl font-medium leading-tight tracking-[0.04em] sm:text-3xl lg:text-[2.1rem]"
+            >
+              {password.prefix && (
+                <span className="border-b-2 border-[var(--seg-prefix)] pb-1 text-[var(--seg-prefix)]">
+                  {password.prefix}
+                </span>
+              )}
+              {password.prefixSeparator && (
+                <span className="border-b border-dashed border-[var(--seg-sep)] pb-1 text-[var(--seg-sep)]">
+                  {password.prefixSeparator}
+                </span>
+              )}
+              <span className="border-b-2 border-[var(--border-strong)] pb-1 text-[var(--text-primary)]">
+                {password.randomPart}
+              </span>
+              {password.suffixSeparator && (
+                <span className="border-b border-dashed border-[var(--seg-sep)] pb-1 text-[var(--seg-sep)]">
+                  {password.suffixSeparator}
+                </span>
+              )}
+              {password.suffix && (
+                <span className="border-b-2 border-[var(--seg-suffix)] pb-1 text-[var(--seg-suffix)]">
+                  {password.suffix}
+                </span>
+              )}
+            </code>
           ) : (
-            'Menunggu konfigurasi karakter'
+            <p className="text-base text-rose-500">
+              Pilih minimal satu jenis karakter untuk membuat password.
+            </p>
+          )}
+
+          {password && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-0.5 w-3 bg-[var(--seg-prefix)]" />
+                Prefix <span className="font-mono tabular-nums text-[var(--text-primary)]">{password.prefix.length}</span>
+              </span>
+              {(password.prefixSeparator.length > 0 || password.suffixSeparator.length > 0) && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-0.5 w-3 border-b border-dashed border-[var(--seg-sep)]" />
+                  Separator
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-0.5 w-3 bg-[var(--border-strong)]" />
+                Random <span className="font-mono tabular-nums text-[var(--text-primary)]">{password.randomPart.length}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-0.5 w-3 bg-[var(--seg-suffix)]" />
+                Suffix <span className="font-mono tabular-nums text-[var(--text-primary)]">{password.suffix.length}</span>
+              </span>
+              <span className="text-[var(--text-muted)]">
+                Total <span className="font-mono tabular-nums text-[var(--text-primary)]">{password.totalLength}</span> karakter
+              </span>
+            </div>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onRegenerate}
             disabled={disabled}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RefreshCw className="h-4 w-4" />
             Generate Ulang
@@ -136,12 +117,12 @@ export function PasswordPreview({
             type="button"
             onClick={handleCopy}
             disabled={!password}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] disabled:cursor-not-allowed disabled:opacity-45"
           >
             {copied ? (
               <>
                 <Check className="h-4 w-4" />
-                Tersalin!
+                Tersalin
               </>
             ) : (
               <>

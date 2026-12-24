@@ -1,8 +1,49 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --bg-canvas: #f6f7f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef0f3;
+  --border-hairline: #dce1e7;
+  --border-strong: #c2cad4;
+  --text-primary: #121518;
+  --text-secondary: #59636e;
+  --text-muted: #78828e;
+  --accent: #b4690e;
+  --accent-hover: #96560a;
+  --accent-ink: #ffffff;
+  --seg-prefix: #0f766e;
+  --seg-suffix: #1d4ed8;
+  --seg-sep: #8c96a3;
+}
+
+.dark {
+  --bg-canvas: #111315;
+  --bg-surface: #181b1f;
+  --bg-subtle: #1f242a;
+  --border-hairline: #282e35;
+  --border-strong: #3a424c;
+  --text-primary: #f1f3f5;
+  --text-secondary: #9aa3ae;
+  --text-muted: #6e7782;
+  --accent: #e8a33d;
+  --accent-hover: #f0b459;
+  --accent-ink: #111315;
+  --seg-prefix: #5eead4;
+  --seg-suffix: #93c5fd;
+  --seg-sep: #64707d;
+}
+
 @layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
   body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family:
       ui-sans-serif,
       system-ui,
@@ -13,6 +54,9 @@
       "Helvetica Neue",
       Arial,
       sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   code,
@@ -30,7 +74,39 @@
   }
 }
 
-/* Custom range slider polish */
-input[type="range"] {
-  accent-color: rgb(16 185 129);
+/* Precision hairline range slider */
+input[type="range"].precision-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].precision-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].precision-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].precision-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 1px var(--accent);
 }
